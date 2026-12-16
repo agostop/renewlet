@@ -1,0 +1,39 @@
+{
+  "name": "@renewlet/cloudflare",
+  "private": true,
+  "license": "MIT",
+  "version": "0.3.40",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm typecheck && wrangler deploy --dry-run --config ../../wrangler.jsonc --outdir dist",
+    "test:perf": "vitest run src/subscription-derived-state.performance.test.ts",
+    "test:run": "vitest run --exclude '**/*.performance.test.ts'",
+    "typecheck": "tsc --noEmit --project tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.33",
+    "@ai-sdk/google": "4.0.36",
+    "@ai-sdk/openai": "4.0.32",
+    "@ai-sdk/openai-compatible": "3.0.25",
+    "@aws-sdk/client-s3": "^3.1104.0",
+    "@aws-sdk/middleware-flexible-checksums": "3.974.51",
+    "@noble/hashes": "2.2.0",
+    "@renewlet/shared": "workspace:*",
+    "@simplewebauthn/server": "^13.3.2",
+    "@smithy/core": "3.31.1",
+    "@smithy/fetch-http-handler": "5.6.13",
+    "ai": "7.0.55",
+    "fast-xml-parser": "5.10.1",
+    "hono": "4.13.13",
+    "oauth4webapi": "^3.8.9",
+    "otpauth": "^9.5.1",
+    "webdav": "5.11.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261127.1",
+    "typescript": "6.0.3",
+    "vitest": "^4.1.11",
+    "wrangler": "4.169.1"
+  }
+}
